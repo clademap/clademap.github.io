@@ -115,8 +115,6 @@ button { font: inherit; cursor: pointer; }
   letter-spacing: -.035em;
 }
 .hero-copy p { max-width: 33rem; margin-bottom: .85rem; color: #e4f1ef; }
-.hero-copy p a { color: #b2e5db; text-underline-offset: .15em; white-space: nowrap; }
-.hero-copy p a:hover { color: var(--paper); }
 .hero .hero-about-link { color: #b2e5db; font-size: .92rem; }
 .hero .hero-about-link:hover { color: var(--paper); }
 .actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.3rem; }
