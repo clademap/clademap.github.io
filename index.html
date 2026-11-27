@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Clademap is open-source software for investigating genomic clusters with phylogenetic trees, genetic distances and sample metadata.">
+  <meta name="theme-color" content="#123539">
+  <title>Clademap · Genomic cluster analysis</title>
+  <link rel="icon" href="assets/clademap-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#overview" aria-label="Clademap overview">
+        <img class="brand-icon" src="assets/clademap-icon.svg" alt="" width="50" height="50">
+        <img class="brand-name" src="assets/clademap-wordmark.svg" alt="Clademap" width="188" height="25">
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#overview">About</a>
+        <a href="#workspaces">Workspaces</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#cli">CLI</a>
+        <a href="#resources">Resources</a>
+        <a role="link" aria-disabled="true">Read the paper</a>
+      </nav>
+      <a class="button header-action" href="https://clademap.pages.dev/">Open Clademap</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="overview" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy" id="about">
+          <h1 id="hero-title">Interactive phylogenetic analysis</h1>
+          <p>Clademap is a freely available open-source platform for integrated clustering, phylogenetic, sample and outbreak analysis. It combines genetic relationships with epidemiological and geographic data for interactive exploration.</p>
+          <p>Clademap is inspired by <a href="https://nextstrain.org/" target="_blank" rel="noopener" aria-describedby="new-tab-hint">Nextstrain</a>,
+            <a href="https://microreact.org/" target="_blank" rel="noopener" aria-describedby="new-tab-hint">Microreact</a>,
+            <a href="https://pathogen.watch/" target="_blank" rel="noopener" aria-describedby="new-tab-hint">Pathogenwatch</a>,
+            <a href="https://rega.kuleuven.be/cev/ecv/software/spread" target="_blank" rel="noopener" aria-describedby="new-tab-hint">SPREAD</a> and
+            <a href="https://itol.embl.de/" target="_blank" rel="noopener" aria-describedby="new-tab-hint">iTOL</a>.
+            Its cluster-centered workflow brings these types of analyses together with local data management and laboratory reporting.</p>
+          <a class="text-link hero-about-link external-link" href="https://clademap-docs.pages.dev/docs/about-clademap" target="_blank" rel="noopener" aria-describedby="new-tab-hint">Read the introduction in the manual</a>
+          <div class="actions">
+            <a class="button button-primary" href="https://clademap.pages.dev/">
+              <img src="assets/clademap-icon.svg" alt="" width="20" height="20"> Open Clademap
+            </a>
+            <a class="button button-outline" href="https://clademap-docs.pages.dev/">
+              <img src="assets/documentation.svg" alt="" width="20" height="20"> Documentation
+            </a>
+            <a class="button button-outline" href="https://github.com/clademap/clademap">
+              <img src="assets/source-code.svg" alt="" width="20" height="20"> Source code
+            </a>
+          </div>
+        </div>
+        <figure class="hero-carousel" data-hero-carousel aria-label="Clademap workspace previews" aria-roledescription="carousel">
+          <div class="hero-slides">
+            <a class="hero-slide figure-link is-current" href="assets/tree-explorer-banner.png" data-enlarge data-title="Tree Explorer" data-context="E. coli AMR example">
+              <img src="assets/tree-explorer-banner.png" width="1784" height="1004" alt="Tree Explorer with the E. coli AMR tree and linked sample metadata" fetchpriority="high">
+            </a>
+            <a class="hero-slide figure-link" href="assets/tree-studio-banner.png" data-enlarge data-title="Tree Studio" data-context="E. coli AMR example" inert aria-hidden="true">
+              <img src="assets/tree-studio-banner.png" width="1784" height="1036" alt="Tree Studio displaying the E. coli AMR example as an annotated phylogram" decoding="async">
+            </a>
+            <a class="hero-slide figure-link" href="assets/map-banner.png" data-enlarge data-title="Interactive map" data-context="MapLibre · Germany demo" inert aria-hidden="true">
+              <img src="assets/map-banner.png" width="1126" height="633" alt="Clademap's MapLibre view showing demo sample locations in Germany" decoding="async">
+            </a>
+            <a class="hero-slide figure-link" href="assets/four-pane-banner.png" data-enlarge data-title="Four-pane view" data-context="E. coli AMR example" inert aria-hidden="true">
+              <img src="assets/four-pane-banner.png" width="1793" height="1021" alt="Tree Explorer, Tree Studio, the metadata table and a sample count plot open together in four panes" decoding="async">
+            </a>
+            <a class="hero-slide figure-link" href="assets/clustering-view.png" data-enlarge data-title="Clustering" data-context="E. coli AMR example" inert aria-hidden="true">
+              <img src="assets/clustering-view.png" width="1216" height="423" alt="Cluster membership and median distances in the E. coli AMR example" decoding="async">
+            </a>
+            <a class="hero-slide figure-link" href="assets/outbreak-view.png" data-enlarge data-title="Outbreak analysis" data-context="E. coli AMR example" inert aria-hidden="true">
+              <img src="assets/outbreak-view.png" width="1735" height="477" alt="Outbreak evidence table for the illustrative E. coli AMR example" decoding="async">
+            </a>
+          </div>
+          <figcaption class="hero-caption">
+            <div class="hero-slide-label">
+              <strong data-slide-title>Tree Explorer</strong>
+              <span data-slide-context>E. coli AMR example</span>
+            </div>
+            <div class="hero-controls" role="group" aria-label="Workspace preview controls" hidden>
+              <button type="button" data-slide-prev>Previous</button>
+              <button type="button" data-slide-toggle>Pause</button>
+              <button type="button" data-slide-next>Next</button>
+            </div>
+            <span class="sr-only" role="status" data-slide-status></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section wrap" id="workspaces" aria-labelledby="workspaces-title">
+      <header class="section-head">
+        <h2 id="workspaces-title">Analysis workspaces</h2>
+        <p>Move between cluster membership, tree structure and sample context within a project.</p>
+      </header>
+      <nav class="workspace-index" aria-label="Analysis workspaces">
+        <a href="#clustering">Clustering</a>
+        <a href="#sample-analysis">Sample analysis</a>
+        <a href="#phylogenetic-analysis">Phylogenetic analysis</a>
+        <a href="#outbreak-analysis">Outbreak analysis</a>
+        <a href="#tree-explorer">Tree Explorer</a>
+        <a href="#tree-studio">Tree Studio</a>
+        <a href="#interactive-map">Interactive map</a>
+        <a href="#metadata-table">Metadata table</a>
+        <a href="#metadata-plots">Metadata plots</a>
+      </nav>
+      <div class="workspaces">
+        <article class="workspace" id="clustering" aria-labelledby="clustering-title">
+          <div class="workspace-copy">
+            <h3 id="clustering-title">Clustering</h3>
+            <p>Calculate groups from a genetic distance matrix or distances along a tree. If you already have cluster assignments, load them from metadata to inspect membership and compare groups on the same project data.</p>
+            <ul>
+              <li>Compare single, complete and average linkage at chosen cutoffs</li>
+              <li>Review membership, within-cluster distances and singletons</li>
+            </ul>
+            <a class="text-link external-link" href="https://clademap-docs.pages.dev/docs/workspace-clustering" target="_blank" rel="noopener" aria-describedby="new-tab-hint">Clustering guide</a>
+          </div>
+          <figure class="workspace-figure">
+            <a class="figure-link" href="assets/clustering-view.png" data-enlarge>
+              <img src="assets/clustering-view.png" alt="Clustering table with group sizes, host and country composition, and median distances" width="1216" height="423" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Cluster membership and median distances</figcaption>
+          </figure>
+        </article>
+        <article class="workspace" id="sample-analysis" aria-labelledby="sample-analysis-title">
+          <div class="workspace-copy">
+            <h3 id="sample-analysis-title">Sample analysis</h3>
+            <p>Compare the distribution of one metadata field across another field or across cluster assignments. For example, group samples by country and see how the clusters are represented in each country.</p>
+            <ul>
+              <li>Choose grouping fields from different linked metadata tables</li>
+              <li>Select groups to inspect their samples in linked views</li>
+            </ul>
+            <a class="text-link external-link" href="https://clademap-docs.pages.dev/docs/workspace-sample-analysis" target="_blank" rel="noopener" aria-describedby="new-tab-hint">Sample analysis guide</a>
+          </div>
+          <figure class="workspace-figure">
+            <a class="figure-link" href="assets/sample-analysis-view.png" data-enlarge>
+              <img src="assets/sample-analysis-view.png" alt="Sample analysis cross-tab with country distributions across clusters" width="1111" height="231" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Country distribution by cluster</figcaption>
+          </figure>
+        </article>
+        <article class="workspace" id="phylogenetic-analysis" aria-labelledby="phylogenetic-analysis-title">
+          <div class="workspace-copy">
+            <h3 id="phylogenetic-analysis-title">Phylogenetic analysis</h3>
+            <p>Measure how far apart two samples are on an imported tree. With linked metadata or cluster assignments, compare whether samples in the same group tend to be closer on the tree than samples from different groups.</p>
+            <ul>
+              <li>Inspect pairwise patristic distances in the tree’s branch-length units</li>
+              <li>Review branch support and within- and between-group distances</li>
+            </ul>
+            <a class="text-link external-link" href="https://clademap-docs.pages.dev/docs/workspace-phylogenetic-analysis" target="_blank" rel="noopener" aria-describedby="new-tab-hint">Phylogenetic analysis guide</a>
+          </div>
+          <figure class="workspace-figure">
+            <a class="figure-link" href="assets/phylogenetic-analysis-view.png" data-enlarge>
+              <img src="assets/phylogenetic-analysis-view.png" alt="Phylogenetic analysis charts showing pairwise distances, branch support and group separation" width="1111" height="296" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Distance, support and separation summaries</figcaption>
+          </figure>
+        </article>
+        <article class="workspace" id="outbreak-analysis" aria-labelledby="outbreak-analysis-title">
+          <div class="workspace-copy">
+            <h3 id="outbreak-analysis-title">Outbreak analysis</h3>
+            <p>Start with groups defined in your metadata and review their genetic distances, positions on the tree and sampling dates. The available evidence depends on whether the project contains a tree, a distance matrix or both.</p>
+            <ul>
+              <li>Review within-group distances and nearby samples outside the group</li>
+              <li>Use evidence tables, networks and timelines to document the investigation</li>
+            </ul>
+            <a class="text-link external-link" href="https://clademap-docs.pages.dev/docs/workspace-outbreak-analysis" target="_blank" rel="noopener" aria-describedby="new-tab-hint">Outbreak analysis guide</a>
+          </div>
+          <figure class="workspace-figure">
+            <a class="figure-link" href="assets/outbreak-view.png" data-enlarge>
+              <img src="assets/outbreak-view.png" alt="Outbreak evidence table with tree coherence, genomic thresholds and between-group separation" width="1735" height="477" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Evidence for candidate outbreak groups</figcaption>
+          </figure>
+        </article>
+        <article class="workspace" id="tree-explorer" aria-labelledby="tree-explorer-title">
+          <div class="workspace-copy">
+            <h3 id="tree-explorer-title">Tree Explorer</h3>
+            <p>Read sample IDs and metadata values in columns aligned with the tree tips. Search by an ID or metadata value to find a sample, then inspect its relatives and their annotations.</p>
+            <ul>
+              <li>Inspect topology and branch lengths alongside sample attributes</li>
+              <li>Reorder, collapse or annotate clades in the working tree</li>
+            </ul>
+            <a class="text-link external-link" href="https://clademap-docs.pages.dev/docs/tree-workflows" target="_blank" rel="noopener" aria-describedby="new-tab-hint">Tree Explorer guide</a>
+          </div>
+          <figure class="workspace-figure" data-demo>
+            <a class="figure-link" href="assets/tree-edit.png" data-enlarge>
+              <img src="assets/tree-edit.png" alt="Tree Explorer displaying a clade and its linked sample metadata" width="1104" height="484" loading="lazy" decoding="async">
+            </a>
+            <figcaption class="demo-caption">
+              <span>Editing a clade in Tree Explorer</span>
+              <button class="play-button" type="button" data-animation="assets/tree-edit.gif" hidden>Play animation</button>
+              <noscript><a class="text-link" href="assets/tree-edit.gif">View animation</a></noscript>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="workspace" id="tree-studio" aria-labelledby="tree-studio-title">
+          <div class="workspace-copy">
+            <h3 id="tree-studio-title">Tree Studio</h3>
+            <p>Build an annotated phylogeny for a figure or report. Arrange metadata around the tree as color strips, bars or symbols, then use a legend to explain how those marks relate to the underlying fields.</p>
+            <ul>
+              <li>Choose a tree layout and highlight clades of interest</li>
+              <li>Save the styling in a profile and export the figure</li>
+            </ul>
+            <a class="text-link external-link" href="https://clademap-docs.pages.dev/docs/compact-tree" target="_blank" rel="noopener" aria-describedby="new-tab-hint">Tree Studio guide</a>
+          </div>
+          <figure class="workspace-figure">
+            <a class="figure-link" href="assets/tree-studio-view.png" data-enlarge>
+              <img src="assets/tree-studio-view.png" alt="Tree Studio phylogram with coloured metadata tracks aligned to the tips" width="1762" height="546" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Phylogram with aligned metadata tracks</figcaption>
+          </figure>
+        </article>
+        <article class="workspace" id="interactive-map" aria-labelledby="interactive-map-title">
+          <div class="workspace-copy">
+            <h3 id="interactive-map-title">Interactive map</h3>
+            <p>Plot sample coordinates on a zoomable MapLibre basemap. Use a linked metadata field to color the markers and compare where groups were sampled. Add a collection date field to show how the mapped observations change over time.</p>
+            <ul>
+              <li>Check which records have usable locations and inspect shared locations</li>
+              <li>Play the timeline and export a GIF with the map attribution</li>
+            </ul>
+            <a class="text-link external-link" href="https://clademap-docs.pages.dev/docs/workspace-maps" target="_blank" rel="noopener" aria-describedby="new-tab-hint">Maps guide</a>
+          </div>
+          <figure class="workspace-figure" data-demo>
+            <a class="figure-link" href="assets/map-timeline.png" data-enlarge>
+              <img src="assets/map-timeline.png" alt="Interactive map showing demo sample locations in Germany on a MapLibre basemap" width="1278" height="633" loading="lazy" decoding="async">
+            </a>
+            <figcaption class="demo-caption">
+              <span>Collection dates on the MapLibre basemap</span>
+              <button class="play-button" type="button" data-animation="assets/map-timeline.gif" hidden>Play animation</button>
+              <noscript><a class="text-link" href="assets/map-timeline.gif">View animation</a></noscript>
+              <small class="map-credit">Basemap by <a href="https://openfreemap.org/">OpenFreeMap</a>. Data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</small>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="workspace" id="metadata-table" aria-labelledby="metadata-table-title">
+          <div class="workspace-copy">
+            <h3 id="metadata-table-title">Metadata table</h3>
+            <p>Work with sample attributes from multiple uploaded tables. Switch sources to check the original fields, narrow the displayed rows with filters and select a sample to highlight it in a linked view.</p>
+            <ul>
+              <li>Review sample IDs, linkage and available cluster assignments</li>
+              <li>Edit values or export the current table view</li>
+            </ul>
+            <a class="text-link external-link" href="https://clademap-docs.pages.dev/docs/metadata-workspace" target="_blank" rel="noopener" aria-describedby="new-tab-hint">Metadata table guide</a>
+          </div>
+          <figure class="workspace-figure">
+            <a class="figure-link" href="assets/metadata-table-view.png" data-enlarge>
+              <img src="assets/metadata-table-view.png" alt="Metadata table with sample IDs, cluster assignments, countries and hosts" width="1790" height="950" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Linked sample metadata in the E. coli AMR example</figcaption>
+          </figure>
+        </article>
+        <article class="workspace" id="metadata-plots" aria-labelledby="metadata-plots-title">
+          <div class="workspace-copy">
+            <h3 id="metadata-plots-title">Metadata plots</h3>
+            <p>Compare sample counts, numeric distributions and collection dates. Choose fields from the linked metadata, then combine multiple views in one editable figure when a single chart cannot show the full comparison.</p>
+            <ul>
+              <li>Choose from bar charts, heatmaps, scatter plots and timelines</li>
+              <li>Style the panels and export as SVG, PDF or PNG</li>
+            </ul>
+            <a class="text-link external-link" href="https://clademap-docs.pages.dev/docs/workspace-plots" target="_blank" rel="noopener" aria-describedby="new-tab-hint">Metadata plots guide</a>
+          </div>
+          <figure class="workspace-figure">
+            <a class="figure-link" href="assets/metadata-plots-view.png" data-enlarge>
+              <img src="assets/metadata-plots-view.png" alt="A packed bubble chart showing sample counts by country" width="1650" height="1050" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Sample counts by country</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="section workflow-section" id="workflow" aria-labelledby="workflow-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="workflow-title">From inputs to a saved investigation</h2>
+        </header>
+        <ol class="workflow">
+          <li><h3>Prepare inputs</h3><p>Load a Newick tree, a genetic distance matrix or sample metadata tables.</p></li>
+          <li><h3>Link samples</h3><p>Check input quality and review how sample IDs match across files.</p></li>
+          <li><h3>Investigate</h3><p>Examine grouping, topology, sample attributes and collection context.</p></li>
+          <li><h3>Save and report</h3><p>Keep editable projects and snapshots. Export figures, tables or a file-based LIMS package.</p></li>
+        </ol>
+        <a class="text-link external-link" href="https://clademap-docs.pages.dev/docs/getting-started" target="_blank" rel="noopener" aria-describedby="new-tab-hint">Getting started</a>
+      </div>
+    </section>
+
+    <section class="section cli-section" id="cli" aria-labelledby="cli-title">
+      <div class="wrap cli-grid">
+        <div>
+          <h2 id="cli-title">Standalone command line</h2>
+          <p>Validate and bundle inputs, run clustering sweeps and generate tree or map figures from settings recipes. The CLI shares the analysis code used by the graphical application.</p>
+          <a class="text-link external-link" href="https://clademap-docs.pages.dev/docs/command-line" target="_blank" rel="noopener" aria-describedby="new-tab-hint">CLI guide</a>
+        </div>
+        <div class="terminal">
+          <div class="terminal-head">
+            <span>Export a clustering cutoff sweep</span>
+            <button class="copy" type="button" data-copy hidden>Copy</button>
+          </div>
+          <pre><code>clademap cluster --matrix snp.tsv --method single --cutoff-range 0:20:1 --layout summary --out sensitivity.tsv</code></pre>
+          <p class="terminal-note">Use the cutoff range and units appropriate to your distance matrix.</p>
+          <span class="sr-only" role="status" data-copy-status></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="resources" aria-labelledby="resources-title">
+      <header class="section-head"><h2 id="resources-title">Resources</h2></header>
+      <div class="resource-grid">
+        <a href="https://clademap-docs.pages.dev/">
+          <h3>User manual</h3><p>Workflows, settings and method references.</p>
+        </a>
+        <a href="https://clademap-docs.pages.dev/docs/clademap-gallery">
+          <h3>Example gallery</h3><p>Figures, sample data, recipes and importable projects.</p>
+        </a>
+        <a href="https://github.com/clademap/clademap/releases">
+          <h3>Releases</h3><p>Application packages and release notes.</p>
+        </a>
+        <a href="https://github.com/clademap/clademap">
+          <h3>Source code</h3><p>GUI and CLI source, instructions and issue tracker.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#overview" aria-label="Clademap overview">
+        <img class="brand-icon" src="assets/clademap-icon.svg" alt="" width="30" height="30">
+        <span>Clademap</span>
+      </a>
+      <p>For research use only. Clademap has not been validated for diagnostic use.</p>
+      <a href="LICENSE.txt">MIT License</a>
+    </div>
+  </footer>
+
+  <span id="new-tab-hint" hidden>Opens in a new tab</span>
+  <dialog class="image-viewer" aria-label="Figure preview">
+    <form method="dialog" class="viewer-bar">
+      <p class="viewer-caption"></p>
+      <button class="button" type="submit">Close</button>
+    </form>
+    <img alt="">
+  </dialog>
+</body>
+</html>
