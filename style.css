@@ -117,8 +117,14 @@ button { font: inherit; cursor: pointer; }
 .hero-copy p { max-width: 33rem; margin-bottom: .85rem; color: #e4f1ef; }
 .hero .hero-about-link { color: #b2e5db; font-size: .92rem; }
 .hero .hero-about-link:hover { color: var(--paper); }
-.actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.3rem; }
-.actions .button { gap: .48rem; padding-inline: .8rem; }
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  max-width: 24rem;
+  margin-top: 1.3rem;
+}
+.actions .button { gap: .48rem; padding-inline: .55rem; text-align: center; }
 .actions img { flex: none; }
 .button-primary { color: #0d393b; background: #b2e5db; border-color: #b2e5db; }
 .button-primary:hover { background: #d3f0e9; border-color: #d3f0e9; }
